@@ -3,6 +3,8 @@
 
 The H5075 broadcasts its temperature, humidity, and battery level inside its Bluetooth Low Energy advertisement data. Dewpoint listens for these broadcasts passively and never connects to the sensor, so exporting metrics has **no effect on the sensor's battery life**. Multiple sensors are supported simultaneously and exported as separate label sets.
 
+Dewpoint retries Bluetooth discovery if BlueZ restarts, without shutting down the metrics endpoint.
+
 ## Features
 
 - **Passive & Battery-Friendly**: Reads broadcast advertisements without ever connecting to the device, so it does not drain the sensor's battery.
@@ -110,9 +112,8 @@ docker run -d \
 
 > [!NOTE]
 > On hosts with AppArmor (e.g. Ubuntu/Debian), Docker's default profile blocks
-> the container from talking to the host system bus, causing dewpoint to fail
-> with `Could not find a Bluetooth adapter: An AppArmor policy prevents this
-> sender from sending this message`. The `--security-opt apparmor=unconfined`
+> the container from talking to BlueZ on the host system bus, preventing
+> Bluetooth discovery. The `--security-opt apparmor=unconfined`
 > flag above relaxes that confinement so the container can reach BlueZ. Hosts
 > without AppArmor do not need the flag.
 
