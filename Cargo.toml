@@ -38,7 +38,7 @@ todo = "warn"
 unwrap_used = "warn"
 
 [dependencies]
-btleplug = "0.11.8"
+btleplug = "0.13.5"
 clap = { version = "4.5.17", features = ["derive", "env"] }
 dbus = { version = "0.9.12", features = ["futures"] }
 dbus-tokio = "0.7.6"
