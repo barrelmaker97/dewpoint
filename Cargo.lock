@@ -319,6 +319,8 @@ version = "0.1.3"
 dependencies = [
  "btleplug",
  "clap",
+ "dbus",
+ "dbus-tokio",
  "env_logger",
  "futures",
  "log",
