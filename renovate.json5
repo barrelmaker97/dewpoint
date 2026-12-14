@@ -1,0 +1,37 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  // Merging never ships anything: releases are cut by the Bump Version & Tag
+  // workflow. So routine crate updates automerge once CI passes, and the rest
+  // are PRs.
+  extends: ['config:recommended'],
+  timezone: 'America/Chicago',
+  schedule: ['* * * * 1'],
+  lockFileMaintenance: {
+    description: 'Refresh transitive dependencies, which no other update touches',
+    enabled: true,
+    automerge: true,
+    schedule: ['* * * * 1'],
+  },
+  packageRules: [
+    {
+      description: 'Compatible crate updates come as one PR that automerges once CI passes',
+      matchManagers: ['cargo'],
+      matchUpdateTypes: ['minor', 'patch'],
+      groupName: 'Rust dependencies',
+      automerge: true,
+    },
+    {
+      description: 'A minor update of a 0.x crate may break, so these get a PR of their own to review; together, since the metrics crates depend on each other',
+      matchManagers: ['cargo'],
+      matchUpdateTypes: ['minor'],
+      matchCurrentVersion: '/^0\\./',
+      groupName: 'Rust 0.x dependencies',
+      automerge: false,
+    },
+    {
+      description: 'Major updates wait on the Dependency Dashboard until approved: they usually need migration work',
+      matchUpdateTypes: ['major'],
+      dependencyDashboardApproval: true,
+    },
+  ],
+}
